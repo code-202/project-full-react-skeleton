@@ -35,6 +35,12 @@ console: ## Launch zsh in docker container
 		${PROJECT_NAME}-console \
 		${CONTAINER_SHELL}
 
+run: ## Run CMD in running console container 
+	docker exec \
+		--workdir /srv/app \
+		${PROJECT_NAME}-console \
+		sh -c '$(subst ','\'',$(CMD))'
+
 test:
 	yarn test --passWithNoTests
 
