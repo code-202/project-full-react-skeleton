@@ -8,7 +8,6 @@ import HtmlWebpackPlugin from 'html-webpack-plugin'
 import { HtmlWebpackSkipAssetsPlugin } from 'html-webpack-skip-assets-plugin'
 import TsconfigPathsPlugin from 'tsconfig-paths-webpack-plugin'
 import overrides from './override.js'
-import LoadablePlugin from '@loadable/webpack-plugin'
 
 const __dirname = import.meta.dirname
 const ssr = true
@@ -102,7 +101,6 @@ export default (env, argv) => {
         },
 
         plugins: [
-            new LoadablePlugin(),
             new MiniCssExtractPlugin({
                 filename: "css/[name].[chunkhash].css",
                 chunkFilename: "css/[id].[chunkhash].css"

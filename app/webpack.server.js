@@ -83,7 +83,6 @@ export default (env, argv) => {
         externals: [nodeExternals({
             allowlist: Object.keys(overrides).concat(excludes),
             whitelist: [
-                /^@loadable\/component$/,
                 /^react$/,
                 /^react-dom$/,
             ]
@@ -91,7 +90,6 @@ export default (env, argv) => {
         plugins: [
             new webpack.DefinePlugin({
                 'process.env.MANIFEST': JSON.stringify('/srv/app/public/' + dist + '/manifest.json'),
-                'process.env.LOADABLE_STATS': JSON.stringify('/srv/app/public/' + dist + '/loadable-stats.json'),
             })
         ]
     };

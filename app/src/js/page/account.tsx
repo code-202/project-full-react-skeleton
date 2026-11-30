@@ -1,6 +1,10 @@
-import loadable from '@loadable/component'
+import { lazy, Suspense } from 'react'
 import { Loader } from '../component'
 
-export const Account = loadable(() => import(`../account/home`), {
-    fallback: <Loader />
-})
+const AccountHome = lazy(() => import(`../account/home`))
+
+export const Account = () => (
+    <Suspense fallback={<Loader />}>
+        <AccountHome />
+    </Suspense>
+)

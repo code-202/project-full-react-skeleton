@@ -1,12 +1,11 @@
 import * as React from 'react'
 import { Routes, Route, Outlet, Link } from 'react-router'
-import loadable from '@loadable/component'
 import { LoadingScreen } from '@code-202/loader'
 
 const fallback = <LoadingScreen size="xl" />
 
-const Home = loadable(() => import('./home'), { fallback })
-const About = loadable(() => import('./about'), { fallback })
+const Home = React.lazy(() => import('./home'))
+const About = React.lazy(() => import('./about'))
 
 interface Props { }
 
@@ -41,7 +40,9 @@ function Layout2() {
 
             <hr />
 
-            <Outlet />
+            <React.Suspense fallback={fallback}>
+                <Outlet />
+            </React.Suspense>
         </div>
     );
 }

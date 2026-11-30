@@ -2,7 +2,6 @@ import "../css/app.scss"
 
 import { setKernel, createEmptyKernel } from '@code-202/kernel'
 import { buildDefaultDeserializer } from '@code-202/serializer'
-import { loadableReady } from '@loadable/component'
 import { decode } from 'js-base64'
 import { hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
@@ -43,4 +42,4 @@ const bootstrap = (): void => {
     }
 }
 
-loadableReady(() => bootstrap())
+bootstrap()
