@@ -10,7 +10,7 @@ import TsconfigPathsPlugin from 'tsconfig-paths-webpack-plugin'
 import overrides from './override.js'
 
 const __dirname = import.meta.dirname
-const ssr = true
+const ssr = false
 
 export default (env, argv) => {
 
@@ -83,6 +83,22 @@ export default (env, argv) => {
                                 sassOptions: {
                                     quietDeps: true,
                                     silenceDeprecations: ['mixed-decls', 'color-functions', 'global-builtin', 'import', 'if-function', 'legacy-js-api'],
+                                },
+                            },
+                        },
+                    ],
+                },
+                // Plain CSS processed by PostCSS (Tailwind v4 sources of @code-202/starter)
+                {
+                    test: /\.css$/i,
+                    use: [
+                        MiniCssExtractPlugin.loader,
+                        { loader: 'css-loader', options: { url: false, sourceMap: false } },
+                        {
+                            loader: 'postcss-loader',
+                            options: {
+                                postcssOptions: {
+                                    plugins: ['@tailwindcss/postcss'],
                                 },
                             },
                         },

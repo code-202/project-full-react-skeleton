@@ -1,0 +1,15 @@
+/*
+ * Styles du starter : sources du paquet @code-202/starter, avec surcharge
+ * des couleurs primary et danger du projet.
+ */
+@import "@code-202/starter/src/css/tailwind.css";
+@import "@code-202/starter/src/css/starter.css";
+
+/* Surcharge des couleurs du projet */
+@theme {
+    --color-primary: #7c3aed; /* violet */
+    --color-danger: #991b1b; /* rouge sombre */
+}
+
+/* Fichiers du projet scannés pour les classes Tailwind */
+@source "../js";

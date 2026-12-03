@@ -6,7 +6,7 @@ import overrides from './override.js'
 import excludes from './exclude.js'
 import nodeExternals from 'webpack-node-externals'
 
-const ssr = true
+const ssr = false
 const target = 'node'
 
 export default (env, argv) => {

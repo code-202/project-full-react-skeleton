@@ -1,4 +1,4 @@
-import "../css/starter.scss"
+import "../css/starter.css"
 
 import { ResourcesLoader } from '@code-202/starter'
 import { Manifest } from '@code-202/kernel'
