@@ -1,23 +1,38 @@
 import * as React from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link } from 'react-router'
 import { FormattedMessage } from '@code-202/intl'
 
-import {
-    Collapse,
-    Navbar, NavbarBrand, NavbarToggler, Nav, NavItem, NavLink as BSNavLink
-} from 'reactstrap'
 import { getKernel } from '@code-202/kernel'
 import { Store } from './store'
 import * as Security from '../security'
 import Icon from '@mdi/react'
-import { mdiAccount, mdiDramaMasks, mdiLogin, mdiLogout, mdiStar } from '@mdi/js'
+import { mdiAccount, mdiClose, mdiDotsVertical, mdiDramaMasks, mdiLogin, mdiLogout, mdiStar } from '@mdi/js'
 import { observer } from 'mobx-react'
 import { Selector } from '../layout'
 import { Launcher } from '../cookie-consent'
+import { Button } from '@/components/ui/button'
+import {
+    NavigationMenu,
+    NavigationMenuItem,
+    NavigationMenuLink,
+    NavigationMenuList,
+    navigationMenuTriggerStyle
+} from '@/components/ui/navigation-menu'
 
 interface Props { }
 
 interface State { }
+
+function MenuLink({ to, children }: { to: string, children: React.ReactNode }) {
+    return (
+        <NavigationMenuLink
+            render={<Link to={to} />}
+            className={navigationMenuTriggerStyle()}
+        >
+            {children}
+        </NavigationMenuLink>
+    )
+}
 
 class Component extends React.PureComponent<Props, State> {
     protected store: Store
@@ -32,82 +47,101 @@ class Component extends React.PureComponent<Props, State> {
 
     render(): React.ReactNode {
         return (
-            <Navbar color="primary" dark expand="md" className="sticky-top" container={false}>
-                <NavbarBrand tag="div" className="me-0">
-                    <Link to="/" className="text-white text-decoration-none">
-                        <Icon path={mdiDramaMasks} className="mx-2" size={1} />
-                        <FormattedMessage id="app.title" />
-                    </Link>
-                </NavbarBrand>
-                <NavbarToggler onClick={() => this.store.toggle()} />
-                <Collapse isOpen={this.store.isOpen} navbar>
-                    <Nav className="d-flex justify-content-center flex-grow-1" navbar>
-                        {this.navCenter}
-                    </Nav>
-                    <Nav className="d-flex justify-content-end pe-2" navbar>
-                        {this.navRight}
-                    </Nav>
-                </Collapse>
-            </Navbar>
+            <header className="sticky top-0 z-40 w-full border-b">
+                <div className="flex flex-wrap items-start justify-between gap-0 px-4 py-2">
+                    <NavigationMenu className="max-w-none flex-none">
+                        <NavigationMenuList className="flex-col items-stretch justify-start md:flex-row md:items-center">
+                            <NavigationMenuItem key={-1}>
+                                <MenuLink to="/">
+                                    <Icon path={mdiDramaMasks} className="inline" size={1} />
+                                    <FormattedMessage id="app.title" />
+                                </MenuLink>
+                            </NavigationMenuItem>
+                        </NavigationMenuList>
+                    </NavigationMenu>
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        className="md:hidden"
+                        aria-expanded={this.store.isOpen}
+                        aria-label="Menu"
+                        onClick={() => this.store.toggle()}
+                    >
+                        <Icon path={this.store.isOpen ? mdiClose : mdiDotsVertical} size={1} className="inline" />
+                    </Button>
+                    <div className={`w-full flex-col md:flex md:w-auto md:flex-grow md:flex-row md:items-center ${this.store.isOpen ? 'flex' : 'hidden'}`}>
+                        <NavigationMenu className="max-w-none">
+                            <NavigationMenuList className="flex-col items-stretch justify-start md:flex-row md:items-center">
+                                {this.navLeft}
+                            </NavigationMenuList>
+                        </NavigationMenu>
+                    </div>
+
+                    <div className={`w-full flex-col md:flex md:w-auto md:flex-grow md:flex-row md:items-center ${this.store.isOpen ? 'flex' : 'hidden'}`}>
+                        <NavigationMenu className="max-w-none">
+                            <NavigationMenuList className="flex-col items-stretch justify-end md:flex-row md:items-center">
+                                {this.navRight}
+                            </NavigationMenuList>
+                        </NavigationMenu>
+                    </div>
+                </div>
+            </header>
         )
     }
 
-    protected get navCenter(): React.ReactNode[] {
-        return []
+    protected get navLeft(): React.ReactNode[] {
+        const links: React.ReactNode[] = []
+
+        links.push(
+            <NavigationMenuItem key={0}>
+                <MenuLink to="/demo">
+                    <Icon path={mdiStar} size={1} />
+                    Démo
+                </MenuLink>
+            </NavigationMenuItem>
+        )
+        return links
     }
 
     protected get navRight(): React.ReactNode[] {
         const links: React.ReactNode[] = []
 
         links.push(
-            <NavItem key={0}>
-                <NavLink to="/demo" className="nav-link">
-                    <Icon path={mdiStar} className="me-2" size={1} />
-                    Démo
-                </NavLink>
-            </NavItem>
-        )
-
-        links.push(
-            <NavItem key={0}>
-                <NavLink to="/account" className="nav-link">
-                    <Icon path={mdiAccount} className="me-2" size={1} />
+            <NavigationMenuItem key={1}>
+                <MenuLink to="/account">
+                    <Icon path={mdiAccount} size={1} />
                     Mon compte
-                </NavLink>
-            </NavItem>
+                </MenuLink>
+            </NavigationMenuItem>
         )
 
         if (this.security.connected) {
             links.push(
-                <NavItem key={-1}>
-                    <NavLink to="/logout" className="nav-link">
-                        <Icon path={mdiLogout} className="me-2" size={1} />
+                <NavigationMenuItem key={-1}>
+                    <MenuLink to="/logout">
+                        <Icon path={mdiLogout} size={1} />
                         <FormattedMessage id="app.logout" />
-                    </NavLink>
-                </NavItem>
+                    </MenuLink>
+                </NavigationMenuItem>
             )
         } else {
             links.push(
-                <NavItem key={-1}>
-                    <NavLink to="/login" className="nav-link">
-                        <Icon path={mdiLogin} className="me-2" size={1} />
+                <NavigationMenuItem key={-1}>
+                    <MenuLink to="/login">
+                        <Icon path={mdiLogin} size={1} />
                         <FormattedMessage id="app.login" />
-                    </NavLink>
-                </NavItem>
+                    </MenuLink>
+                </NavigationMenuItem>
             )
         }
 
         links.push(
-            <NavItem key={-2}>
-                <Launcher className="btn btn-primary" alwaysShown />
-            </NavItem>
+            <NavigationMenuItem key={-2}>
+                <Launcher />
+            </NavigationMenuItem>
         )
 
-        links.push(
-            <NavItem key={-3}>
-                <Selector />
-            </NavItem>
-        )
+        links.push(<Selector key={-3} />)
 
         return links
     }

@@ -4,14 +4,12 @@ import { mdiWeatherNight, mdiWeatherSunny } from '@mdi/js'
 import Icon from '@mdi/react'
 import { observer } from 'mobx-react'
 import * as React from 'react'
-import { Button } from '@/components/ui/button'
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuRadioGroup,
-    DropdownMenuRadioItem,
-    DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu'
+    NavigationMenuContent,
+    NavigationMenuItem,
+    NavigationMenuLink,
+    NavigationMenuTrigger
+} from '@/components/ui/navigation-menu'
 import { Store } from '.'
 
 interface Props { }
@@ -29,23 +27,35 @@ class Selector extends React.PureComponent<Props, State> {
 
     render() {
         return (
-            <DropdownMenu>
-                <DropdownMenuTrigger render={<Button variant="default" size="icon" />}>
+            <NavigationMenuItem>
+                <NavigationMenuTrigger aria-label="Thème">
                     <Icon path={this.store.mode == 'dark' ? mdiWeatherNight : mdiWeatherSunny} size={1} />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                    <DropdownMenuRadioGroup value={this.store.mode} onValueChange={(value) => this.store.mode = value as Store.Mode}>
-                        <DropdownMenuRadioItem value="light">
-                            <Icon path={mdiWeatherSunny} size={1} className="mr-2" />
-                            <FormattedMessage id="app.theme.light" />
-                        </DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem value="dark">
-                            <Icon path={mdiWeatherNight} size={1} className="mr-2" />
-                            <FormattedMessage id="app.theme.dark" />
-                        </DropdownMenuRadioItem>
-                    </DropdownMenuRadioGroup>
-                </DropdownMenuContent>
-            </DropdownMenu>
+                </NavigationMenuTrigger>
+                <NavigationMenuContent className="min-w-40">
+                    <ul className="flex flex-col gap-1">
+                        <li>
+                            <NavigationMenuLink
+                                active={this.store.mode == 'light'}
+                                onClick={() => this.store.mode = 'light'}
+                                className="cursor-pointer"
+                            >
+                                <Icon path={mdiWeatherSunny} size={1} />
+                                <FormattedMessage id="app.theme.light" />
+                            </NavigationMenuLink>
+                        </li>
+                        <li>
+                            <NavigationMenuLink
+                                active={this.store.mode == 'dark'}
+                                onClick={() => this.store.mode = 'dark'}
+                                className="cursor-pointer"
+                            >
+                                <Icon path={mdiWeatherNight} size={1} />
+                                <FormattedMessage id="app.theme.dark" />
+                            </NavigationMenuLink>
+                        </li>
+                    </ul>
+                </NavigationMenuContent>
+            </NavigationMenuItem>
         )
     }
 }

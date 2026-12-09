@@ -1,8 +1,15 @@
-export class Store
-{
+import { makeObservable, observable } from "mobx"
+
+export class Store {
     public isOpen: boolean = false
 
-    public toggle () {
+    constructor() {
+        makeObservable(this, {
+            isOpen: observable,
+        })
+    }
+
+    public toggle() {
         this.isOpen = !this.isOpen
     }
 }
