@@ -1,4 +1,4 @@
-import "../css/app.scss"
+import "../css/app.css"
 
 import { setKernel, createEmptyKernel } from '@code-202/kernel'
 import { buildDefaultDeserializer } from '@code-202/serializer'

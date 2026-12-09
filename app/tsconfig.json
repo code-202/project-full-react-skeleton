@@ -17,6 +17,9 @@
         "moduleDetection": "force",
         "skipLibCheck": true,
         "paths": {
+            "@/*": [
+                "./src/js/*"
+            ],
             "@app/*": [
                 "./src/js/*"
             ]
