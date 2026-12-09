@@ -25,9 +25,7 @@ export class Store {
         })()
 
         if (getKernel().environment.context == 'browser') {
-            const att = document.createAttribute('data-bs-theme')
-            att.value = this._mode
-            document.body.setAttributeNode(att)
+            document.body.classList.toggle('dark', this._mode == 'dark')
         }
 
         this._cookiesManager?.set('_theme', mode, { path: '/' })
