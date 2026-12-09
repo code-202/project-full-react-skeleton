@@ -13,10 +13,10 @@ class Component extends React.PureComponent<Props, State> {
     render() {
 
         return (
-            <div className="vh-100 d-flex flex-column">
+            <div className="h-screen flex flex-col">
                 <Navbar />
 
-                <div className="flex-fill overflow-hidden position-relative">
+                <div className="flex-auto overflow-hidden relative">
                     <Notification.Notificator />
                     <Outlet />
                 </div>

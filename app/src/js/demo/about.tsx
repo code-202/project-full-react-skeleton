@@ -4,6 +4,7 @@ import Icon from '@mdi/react';
 import { mdiArrowLeftBoldCircle, mdiExclamationThick } from '@mdi/js';
 import { DynamicModule } from '@app/component';
 import { Link } from 'react-router';
+import { Alert, AlertTitle } from '@/components/ui/alert';
 
 interface Props { }
 
@@ -14,15 +15,15 @@ export default class About extends React.PureComponent<Props, State> {
         return (
             <DynamicModule name="demo">
                 <>
-                    <div className="alert alert-success text-center">
-                        <h1>
-                            <Icon path={mdiExclamationThick} spin={-2} size={1} className="me-2" />
-
-                            <FormattedMessage id="app.about" />
-
-                            <Icon path={mdiExclamationThick} spin={2} size={1} className="ms-2" />
-                        </h1>
-                    </div>
+                    <Alert variant="destructive" className="size-fit m-auto my-2">
+                        <AlertTitle>
+                            <h1>
+                                <Icon path={mdiExclamationThick} spin={-2} size={1} className="me-2 inline" />
+                                <FormattedMessage id="app.about" />
+                                <Icon path={mdiExclamationThick} spin={2} size={1} className="ms-2 inline" />
+                            </h1>
+                        </AlertTitle>
+                    </Alert>
                     <Link to="/demo">
                         <Icon path={mdiArrowLeftBoldCircle} size={1} />
                     </Link>
