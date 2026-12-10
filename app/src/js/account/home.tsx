@@ -3,6 +3,7 @@ import { FormattedMessage } from '@code-202/intl'
 import Icon from '@mdi/react';
 import { mdiExclamationThick } from '@mdi/js';
 import { DynamicModule } from '@app/component';
+import { Alert, AlertTitle } from '@/components/ui/alert';
 
 interface Props { }
 
@@ -13,15 +14,15 @@ export default class Home extends React.PureComponent<Props, State> {
         return (
             <DynamicModule name="account">
                 <>
-                    <div className="alert alert-success text-center">
-                        <h1>
-                            <Icon path={mdiExclamationThick} spin={-2} size={1} className="me-2" />
-
-                            <FormattedMessage id="account.welcome" />
-
-                            <Icon path={mdiExclamationThick} spin={2} size={1} className="ms-2" />
-                        </h1>
-                    </div>
+                    <Alert className="size-fit m-auto my-2">
+                        <AlertTitle>
+                            <h1>
+                                <Icon path={mdiExclamationThick} spin={-2} size={1} className="me-2 inline" />
+                                <FormattedMessage id="account.welcome" />
+                                <Icon path={mdiExclamationThick} spin={2} size={1} className="ms-2 inline" />
+                            </h1>
+                        </AlertTitle>
+                    </Alert>
                 </>
             </DynamicModule>
         )
