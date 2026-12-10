@@ -8,7 +8,6 @@ import { CookiesManager, Store as CookieConsentStore } from '@code-202/cookie-co
 import * as Navbar from './navbar'
 import * as Navigation from './navigation'
 import * as Layout from './layout'
-import { Store as NotificationStore } from './notification'
 import EventEmitter from 'eventemitter3'
 
 export const buildContainer = (req: { cookies?: string }): void => {
@@ -39,9 +38,6 @@ export const buildContainer = (req: { cookies?: string }): void => {
 
     kernel.container.add('navbar', new Navbar.Store.Store())
     kernel.container.add('navigator', new Navigation.Navigator())
-
-    const notificationStore = new NotificationStore.Store()
-    kernel.container.add('notification', notificationStore)
 
     kernel.container.add('access-denied-listener', new Security.AccessDeniedListener.Listener(securityStore, eventDispatcher))
 }

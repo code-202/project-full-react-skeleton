@@ -10,6 +10,7 @@ import RequireAuth from './security/require-auth'
 import LogoutPage from './security/logout-page'
 import PasswordTruster from './security/password-truster'
 import * as Page from './page'
+import { Toaster } from './components/ui/toast'
 //import RequireUnauth from './security/require-unauth'
 
 interface Props { }
@@ -34,6 +35,7 @@ export default class Bootstrap extends React.PureComponent<Props, State> {
                         <Route path="*" element={<Page.NotFound />} />
                     </Route>
                 </Routes>
+                <Toaster />
             </CatalogAwaiter>
         )
     }

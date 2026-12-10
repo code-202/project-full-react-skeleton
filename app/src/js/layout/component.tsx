@@ -3,7 +3,6 @@ import * as React from 'react'
 import { Outlet } from 'react-router'
 import { Dialog } from '../cookie-consent'
 import { Component as Navbar } from '../navbar'
-import * as Notification from '@app/notification'
 
 interface Props { }
 
@@ -17,7 +16,6 @@ class Component extends React.PureComponent<Props, State> {
                 <Navbar />
 
                 <div className="flex-auto overflow-hidden relative">
-                    <Notification.Notificator />
                     <Outlet />
                 </div>
 
