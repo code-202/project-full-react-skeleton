@@ -1,3 +1,17 @@
 @import "./shadcn.css";
 
 /* @import "./components/sidebar"; */
+
+/*
+ * Browser autofill paints its own opaque, square background on inputs.
+ * Keep the input transparent-looking, round it like its InputGroup, and cover the autofill colour with the page background.
+ */
+input[data-slot="input-group-control"]:-webkit-autofill,
+input[data-slot="input-group-control"]:-webkit-autofill:hover,
+input[data-slot="input-group-control"]:-webkit-autofill:focus,
+input[data-slot="input-group-control"]:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--foreground);
+    caret-color: var(--foreground);
+    border-radius: inherit;
+    transition: background-color 9999s ease-in-out 0s;
+}

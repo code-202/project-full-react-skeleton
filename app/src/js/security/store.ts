@@ -13,7 +13,7 @@ export class Store extends Base.Store<Informations> {
     protected _requestToken: ApiRequest
     protected _requestValidateToken: TokenRequest
 
-    constructor (tokenVerifier: Base.TokenVerifier, options: Base.Options) {
+    constructor(tokenVerifier: Base.TokenVerifier, options: Base.Options) {
         super(tokenVerifier, options)
 
         this._requestToken = new ApiRequest(options.endpoint + '/public/authentication/ask_token', 'POST')
@@ -26,7 +26,7 @@ export class Store extends Base.Store<Informations> {
             this.status = status
         }))
 
-        makeObservable (this, {
+        makeObservable(this, {
             requestTokenByEmail: action,
             loginByToken: action,
         })
@@ -44,7 +44,7 @@ export class Store extends Base.Store<Informations> {
         }
     }
 
-    protected buildLoginData (username: string, password: string, rememberMe: boolean = false): object {
+    protected buildLoginData(username: string, password: string, rememberMe: boolean = false): object {
         return {
             key: username,
             password: password,
@@ -52,7 +52,7 @@ export class Store extends Base.Store<Informations> {
         }
     }
 
-    public onAuthenticationError (responseStatus: any | null, responseTextStatus: any | null): void {
+    public onAuthenticationError(responseStatus: any | null, responseTextStatus: any | null): void {
         super.onAuthorizationError(responseStatus, responseTextStatus)
 
         for (const listener of this.listeners) {
@@ -60,23 +60,23 @@ export class Store extends Base.Store<Informations> {
         }
     }
 
-    public onAccessDeniedError (responseStatus: any | null, responseTextStatus: any | null, data: any | null): void {
+    public onAccessDeniedError(responseStatus: any | null, responseTextStatus: any | null, data: any | null): void {
         for (const listener of this.listeners) {
             listener(responseStatus, responseTextStatus, data)
         }
     }
 
-    public requestTokenByEmail (email: string): Promise<any> {
+    public requestTokenByEmail(email: string): Promise<any> {
         if (this.status === 'pending') {
             return new Promise((resolve, reject) => {
                 reject()
             })
         }
 
-        return this._requestToken.send({key: email, transport: 'email'})
+        return this._requestToken.send({ key: email, transport: 'email' })
     }
 
-    public loginByToken (email: string, token: string): Promise<any> {
+    public loginByToken(email: string, token: string): Promise<any> {
         if (this.status === 'pending') {
             return new Promise((resolve, reject) => {
                 reject()
@@ -87,10 +87,10 @@ export class Store extends Base.Store<Informations> {
             key: email,
             password: token
         })
-        .then((response: Response.Response) => {
-            this.updateToken(response.data.token, response.data.decoded, true, false)
-            return response
-        })
+            .then((response: Response.Response) => {
+                this.updateToken(response.data.token, response.data.decoded, true, false)
+                return response
+            })
     }
 
 }

@@ -3,11 +3,10 @@ import { FormattedMessage } from '@code-202/intl'
 import { observer } from 'mobx-react'
 import { Formik } from 'formik'
 import * as Yup from 'yup'
-import {
-    Button,
-    Form, FormGroup, Label, FormFeedback,
-    Input, InputGroup, InputGroupText,
-} from 'reactstrap'
+import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+import { Label } from '@/components/ui/label'
 import { Link } from 'react-router'
 import { Store } from './store'
 import { getKernel } from '@code-202/kernel'
@@ -70,6 +69,7 @@ export class UsernamePasswordForm extends React.Component<Props, State> {
                             }
                         })
                         .catch((reason: any) => {
+                            console.error(reason)
                             this.setState({
                                 hasError: true
                             })
@@ -78,63 +78,60 @@ export class UsernamePasswordForm extends React.Component<Props, State> {
                 }}
             >
                 {props => (
-                    <Form onSubmit={props.handleSubmit}>
-                        <FormGroup>
+                    <form onSubmit={props.handleSubmit} className="flex flex-col gap-4">
+                        <div className="flex flex-col gap-1">
                             <InputGroup>
-                                <InputGroupText>
+                                <InputGroupAddon>
                                     <Icon path={mdiAccount} size={1} />
-                                </InputGroupText>
-                                <Input
+                                </InputGroupAddon>
+                                <InputGroupInput
                                     type="text"
                                     name="login"
                                     onChange={props.handleChange}
                                     onBlur={props.handleBlur}
                                     value={props.values.login}
-                                    invalid={props.errors.login !== undefined && props.touched.login}
-                                    innerRef={this.loginInput}
+                                    aria-invalid={props.errors.login !== undefined && props.touched.login}
+                                    ref={this.loginInput}
                                 />
-                                {props.errors.login !== undefined && props.touched.login && (
-                                    <FormFeedback>
-                                        <FormattedMessage id={props.errors.login} />
-                                    </FormFeedback>
-                                )}
                             </InputGroup>
-                        </FormGroup>
-                        <FormGroup>
+                            {props.errors.login !== undefined && props.touched.login && (
+                                <p className="text-sm text-destructive">
+                                    <FormattedMessage id={props.errors.login} />
+                                </p>
+                            )}
+                        </div>
+                        <div className="flex flex-col gap-1">
                             <InputGroup>
-                                <InputGroupText>
+                                <InputGroupAddon>
                                     <Icon path={mdiLock} size={1} />
-                                </InputGroupText>
-                                <Input
+                                </InputGroupAddon>
+                                <InputGroupInput
                                     type="password"
                                     name="password"
                                     onChange={props.handleChange}
                                     onBlur={props.handleBlur}
                                     value={props.values.password}
-                                    invalid={props.errors.password !== undefined && props.touched.password}
+                                    aria-invalid={props.errors.password !== undefined && props.touched.password}
                                 />
-                                {props.errors.password !== undefined && props.touched.password && (
-                                    <FormFeedback>
-                                        <FormattedMessage id={props.errors.password} />
-                                    </FormFeedback>
-                                )}
                             </InputGroup>
-                        </FormGroup>
-                        <FormGroup check>
-                            <Label check>
-                                <Input
-                                    type="checkbox"
-                                    name="rememberMe"
-                                    onChange={props.handleChange}
-                                />{' '}
-                                <FormattedMessage id="login.remember_me" />
-                            </Label>
-                        </FormGroup>
-                        <div className="d-flex flex-row-reverse justify-content-between align-items-center">
+                            {props.errors.password !== undefined && props.touched.password && (
+                                <p className="text-sm text-destructive">
+                                    <FormattedMessage id={props.errors.password} />
+                                </p>
+                            )}
+                        </div>
+                        <Label className="flex items-center gap-2 font-normal">
+                            <Checkbox
+                                name="rememberMe"
+                                checked={props.values.rememberMe}
+                                onCheckedChange={(checked) => props.setFieldValue('rememberMe', checked)}
+                            />
+                            <FormattedMessage id="login.remember_me" />
+                        </Label>
+                        <div className="flex flex-row-reverse justify-between items-center">
                             <Button
                                 type="submit"
-                                color="primary"
-                                className="text-white ml-5"
+                                className="ml-5"
                                 disabled={props.isSubmitting}
                             >
                                 {props.isSubmitting ? (
@@ -145,13 +142,13 @@ export class UsernamePasswordForm extends React.Component<Props, State> {
                                 <FormattedMessage id="login.send" />
                             </Button>
                             {this.state.hasError && (
-                                <div className="text-danger">
-                                    <Icon path={mdiExclamationThick} size={1} className="me-2" />
+                                <div className="text-destructive">
+                                    <Icon path={mdiExclamationThick} size={1} className="me-2 inline" />
                                     <FormattedMessage id="login.error.username_password" />
                                 </div>
                             )}
                         </div>
-                        <div className="d-flex justify-content-between align-items-center mt-3">
+                        <div className="flex justify-between items-center mt-3">
                             <Link to="/login/token-by-email">
                                 <FormattedMessage id="login.forgot_password" />
                             </Link>
@@ -159,7 +156,7 @@ export class UsernamePasswordForm extends React.Component<Props, State> {
                                 <FormattedMessage id="login.suggestions.create_account.title" />
                             </Link>
                         </div>
-                    </Form>
+                    </form>
                 )}
             </Formik>
         )

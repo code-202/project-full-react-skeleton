@@ -1,12 +1,14 @@
 import * as React from 'react'
 import { FormattedMessage } from '@code-202/intl'
 import Icon from '@mdi/react';
-import { mdiArrowRightBoldCircle, mdiClock, mdiCog, mdiExclamationThick, mdiPlus } from '@mdi/js';
+import { mdiArrowRight, mdiArrowRightBoldCircle, mdiClock, mdiCog, mdiExclamationThick, mdiLockCheck, mdiPlus } from '@mdi/js';
 import { DynamicModule } from '@app/component';
 import { Link } from 'react-router';
 import { Alert, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/components/ui/toast';
+import { getKernel } from '@code-202/kernel';
+import { Navigator } from '@/navigation';
 
 interface Props { }
 
@@ -44,14 +46,36 @@ export default class Home extends React.PureComponent<Props, State> {
                             onClick={() => {
                                 const id = toast.add({
                                     title: "Test Action",
-                                    description: "Blablabla",
+                                    description: <Link to="/account/username-password" className="btn btn-success">
+                                        <FormattedMessage id="login.token_by_email.set_token.success.content" />
+                                    </Link>,
                                     actionProps: {
-                                        children: 'Go',
+                                        children: <FormattedMessage id="login.token_by_email.set_token.success.link" />,
                                         onClick: () => {
                                             console.log('coucou')
                                             toast.close(id)
                                         }
                                     }
+                                })
+
+                                const toastId = toast.add({
+                                    title: <>
+                                        <Icon path={mdiLockCheck} size={1} className="me-2 inline" />
+                                        <FormattedMessage id="login.token_by_email.set_token.success.title" />
+                                    </>,
+                                    actionProps: {
+                                        children: <FormattedMessage id="login.token_by_email.set_token.success.content" />,
+                                        onClick: () => {
+                                            toast.close(toastId)
+
+                                            const navigator = getKernel().container.get('navigator') as Navigator
+
+                                            if (navigator.navigate) {
+                                                navigator.navigate('/account/username-password')
+                                            }
+                                        }
+                                    }
+
                                 })
                             }}
                         >

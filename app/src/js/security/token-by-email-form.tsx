@@ -3,18 +3,16 @@ import { FormattedMessage } from '@code-202/intl'
 import { observer } from 'mobx-react'
 import { Formik } from 'formik'
 import * as Yup from 'yup'
-import {
-    Alert,
-    Button,
-    Form, FormGroup, FormFeedback,
-    Input, InputGroup, InputGroupText,
-} from 'reactstrap'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { Link } from 'react-router'
 import { Store } from './store'
 import Icon from '@mdi/react'
 import { mdiAt, mdiEmailArrowLeftOutline, mdiExclamationThick, mdiLoading, mdiLock, mdiLockCheck, mdiLogin } from '@mdi/js'
 import { getKernel } from '@code-202/kernel'
-import * as Notification from '@app/notification'
+import { toast } from '@/components/ui/toast'
+import { Navigator } from '@/navigation'
 
 export interface Props {
     onLogin?: () => void
@@ -83,42 +81,43 @@ export class TokenByEmailForm extends React.Component<Props, State> {
                             .catch((reason: any) => {
                                 actions.setSubmitting(false)
                                 this.setState({
-                                    error: reason.data.message || 'internal'
+                                    error: reason.data?.message || 'internal'
                                 })
                             })
                     }}
                 >
                     {props => (
-                        <Form onSubmit={props.handleSubmit} noValidate >
-                            <Alert color="info" fade={false}>
-                                <FormattedMessage id="login.token_by_email.ask_token.instructions" />
+                        <form onSubmit={props.handleSubmit} noValidate className="flex flex-col gap-4">
+                            <Alert className="border-blue-500/50 bg-blue-50 text-blue-900 dark:bg-blue-950/30 dark:text-blue-200">
+                                <AlertDescription>
+                                    <FormattedMessage id="login.token_by_email.ask_token.instructions" />
+                                </AlertDescription>
                             </Alert>
-                            <FormGroup>
+                            <div className="flex flex-col gap-1">
                                 <InputGroup>
-                                    <InputGroupText>
+                                    <InputGroupAddon>
                                         <Icon path={mdiAt} size={1} />
-                                    </InputGroupText>
-                                    <Input
+                                    </InputGroupAddon>
+                                    <InputGroupInput
                                         type="email"
                                         name="email"
                                         onChange={props.handleChange}
                                         onBlur={props.handleBlur}
                                         value={props.values.email}
-                                        invalid={props.errors.email !== undefined && props.touched.email}
-                                        innerRef={this.firstInput}
+                                        aria-invalid={props.errors.email !== undefined && props.touched.email}
+                                        ref={this.firstInput}
                                     />
-                                    {props.errors.email !== undefined && props.touched.email && (
-                                        <FormFeedback>
-                                            <FormattedMessage id={props.errors.email} />
-                                        </FormFeedback>
-                                    )}
                                 </InputGroup>
-                            </FormGroup>
-                            <div className="d-flex flex-row-reverse justify-content-between align-items-center">
+                                {props.errors.email !== undefined && props.touched.email && (
+                                    <p className="text-sm text-destructive">
+                                        <FormattedMessage id={props.errors.email} />
+                                    </p>
+                                )}
+                            </div>
+                            <div className="flex flex-row-reverse justify-between items-center">
                                 <Button
                                     type="submit"
-                                    color="primary"
-                                    className="text-white ml-5"
+                                    className="ml-5"
                                     disabled={props.isSubmitting}
                                 >
                                     {props.isSubmitting ? (
@@ -129,18 +128,18 @@ export class TokenByEmailForm extends React.Component<Props, State> {
                                     <FormattedMessage id="login.token_by_email.ask_token.request" />
                                 </Button>
                                 {this.state.error && (
-                                    <div className="text-danger">
-                                        <Icon path={mdiExclamationThick} size={1} className="me-2" />
+                                    <div className="text-destructive">
+                                        <Icon path={mdiExclamationThick} size={1} className="me-2 inline" />
                                         <FormattedMessage id={`login.error.token_by_email.ask_token.${this.state.error}`} />
                                     </div>
                                 )}
                             </div>
-                            <div className="d-flex justify-content-between align-items-center">
+                            <div className="flex justify-between items-center">
                                 <Link to="/login">
                                     <FormattedMessage id="login.remember_password" />
                                 </Link>
                             </div>
-                        </Form>
+                        </form>
                     )}
                 </Formik>
             )
@@ -148,7 +147,7 @@ export class TokenByEmailForm extends React.Component<Props, State> {
 
         return (
             <Formik
-                key="saet_token"
+                key="set_token"
                 initialValues={{ token: '' }}
                 validationSchema={TokenSchema}
                 validateOnBlur={false}
@@ -159,14 +158,26 @@ export class TokenByEmailForm extends React.Component<Props, State> {
                     this.security.loginByToken(this.state.email, values.token)
                         .then((response: any) => {
 
-                            getKernel().container.get('event-dispatcher').emit('notify', {
-                                title: { id: 'login.token_by_email.set_token.success.title' } as Notification.Definition.TranslationText,
-                                content: <Link to="/account/username-password" className="btn btn-success">
-                                    <FormattedMessage id="login.token_by_email.set_token.success.content" />
-                                </Link>,
-                                color: 'success',
-                                icon: mdiLockCheck
-                            } as Notification.Definition.Definition)
+                            const toastId = toast.add({
+                                title: <>
+                                    <Icon path={mdiLockCheck} size={1} className="me-2 inline" />
+                                    <FormattedMessage id="login.token_by_email.set_token.success.title" />
+                                </>,
+                                description: <FormattedMessage id="login.token_by_email.set_token.success.content" />,
+                                actionProps: {
+                                    children: <FormattedMessage id="login.token_by_email.set_token.success.link" />,
+                                    onClick: () => {
+                                        toast.close(toastId)
+
+                                        const navigator = getKernel().container.get('navigator') as Navigator
+
+                                        if (navigator.navigate) {
+                                            navigator.navigate('/account/username-password')
+                                        }
+                                    }
+                                }
+
+                            })
 
                             if (this.props.onLogin) {
                                 this.props.onLogin()
@@ -189,36 +200,36 @@ export class TokenByEmailForm extends React.Component<Props, State> {
                 }}
             >
                 {props => (
-                    <Form onSubmit={props.handleSubmit}>
-                        <Alert color="info" fade={false}>
-                            <FormattedMessage id="login.token_by_email.set_token.instructions" />
+                    <form onSubmit={props.handleSubmit} className="flex flex-col gap-4">
+                        <Alert className="border-blue-500/50 bg-blue-50 text-blue-900 dark:bg-blue-950/30 dark:text-blue-200">
+                            <AlertDescription>
+                                <FormattedMessage id="login.token_by_email.set_token.instructions" />
+                            </AlertDescription>
                         </Alert>
-                        <FormGroup>
+                        <div className="flex flex-col gap-1">
                             <InputGroup>
-                                <InputGroupText>
+                                <InputGroupAddon>
                                     <Icon path={mdiLock} size={1} />
-                                </InputGroupText>
-                                <Input
+                                </InputGroupAddon>
+                                <InputGroupInput
                                     type="text"
                                     name="token"
                                     onChange={props.handleChange}
                                     onBlur={props.handleBlur}
                                     value={props.values.token}
-                                    invalid={props.errors.token !== undefined && props.touched.token}
-                                    innerRef={this.firstInput}
+                                    aria-invalid={props.errors.token !== undefined && props.touched.token}
+                                    ref={this.firstInput}
                                 />
-                                {props.errors.token !== undefined && props.touched.token && (
-                                    <FormFeedback>
-                                        <FormattedMessage id={props.errors.token} />
-                                    </FormFeedback>
-                                )}
                             </InputGroup>
-                        </FormGroup>
-                        <div className="d-flex flex-row-reverse justify-content-between align-items-center">
+                            {props.errors.token !== undefined && props.touched.token && (
+                                <p className="text-sm text-destructive">
+                                    <FormattedMessage id={props.errors.token} />
+                                </p>
+                            )}
+                        </div>
+                        <div className="flex flex-row-reverse justify-between items-center">
                             <Button
                                 type="submit"
-                                color="primary"
-                                className="text-white"
                                 disabled={props.isSubmitting}
                             >
                                 {props.isSubmitting ? (
@@ -229,18 +240,18 @@ export class TokenByEmailForm extends React.Component<Props, State> {
                                 <FormattedMessage id="login.token_by_email.set_token.request" />
                             </Button>
                             {this.state.error && (
-                                <div className="text-danger">
-                                    <Icon path={mdiExclamationThick} size={1} className="me-2" />
+                                <div className="text-destructive">
+                                    <Icon path={mdiExclamationThick} size={1} className="me-2 inline" />
                                     <FormattedMessage id={`login.error.token_by_email.token.${this.state.error}`} />
                                 </div>
                             )}
                         </div>
-                        <div className="d-flex justify-content-between align-items-center">
+                        <div className="flex justify-between items-center">
                             <Link to="/login">
                                 <FormattedMessage id="login.remember_password" />
                             </Link>
                         </div>
-                    </Form>
+                    </form>
                 )}
             </Formik>
         )

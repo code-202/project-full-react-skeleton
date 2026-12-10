@@ -33,6 +33,7 @@
     "login.token_by_email.set_token.request": "Connexion",
     "login.token_by_email.set_token.success.title": "Vous êtes connecté !",
     "login.token_by_email.set_token.success.content": "Enregistrer un nouveau mot de passe ?",
+    "login.token_by_email.set_token.success.link": "Go",
     "login.suggestions.create_account.title": "Pas encore de compte ?",
     "login.suggestions.create_account.button": "Inscrivez vous en quelques minutes."
 }

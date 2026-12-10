@@ -333,10 +333,10 @@
     react "^19.3.0"
     react-dom "^19.3.0"
 
-"@code-202/jwt@^3.0.1":
-  version "3.0.1"
-  resolved "https://registry.npmjs.org/@code-202/jwt/-/jwt-3.0.1.tgz#a58900bbfb3a60c86c4b06c0358db0716f06e966"
-  integrity sha512-RtLdv/qiNa/C4cK4r0G8Y4OWh4YQCyx53JvwMv1nvK96zD8pBxvAr5Fz65VHvfkBUytX8/ERze6SceNNpkrteQ==
+"@code-202/jwt@^3.0.2":
+  version "3.0.2"
+  resolved "https://registry.npmjs.org/@code-202/jwt/-/jwt-3.0.2.tgz#d52072237add4d945fb59d035648191d77221325"
+  integrity sha512-gniaf4dhxz4cSf107raT4nK38jwTgWHRg4YY+1ixVDAl2PbFytLfGuDXIuCNLQoijiBdY0EpUCrdg0rNFLTAaw==
   dependencies:
     "@code-202/agent" "^4.5.0"
     "@code-202/serializer" "^1.1.0"

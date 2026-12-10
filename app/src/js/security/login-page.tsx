@@ -1,16 +1,8 @@
 import * as React from 'react'
-import { FormattedMessage } from '@code-202/intl'
 import { observer } from 'mobx-react'
-import {
-    Button,
-    Card, CardBody,
-    Form, FormGroup, Label, FormFeedback,
-    Input, InputGroup, InputGroupText
-} from 'reactstrap'
+import { Card, CardContent } from '@/components/ui/card'
 import { Store } from './store'
 import { getKernel } from '@code-202/kernel'
-import Icon from '@mdi/react'
-import { mdiAccount, mdiExclamationThick, mdiLoading, mdiLock, mdiLogin } from '@mdi/js'
 import { Navigate, Outlet, Route, Routes } from 'react-router'
 import { Navigator } from '../navigation'
 import UsernamePasswordFrom from './username-password-form'
@@ -53,9 +45,9 @@ class LoginPage extends React.PureComponent<Props, State> {
         }
 
         return (
-            <div className="vh-100 w-100 d-flex justify-content-center align-items-center flex-column text-primary">
-                <Card style={{ width: 600 }}>
-                    <CardBody>
+            <div className="h-screen w-full flex flex-col items-center justify-center text-primary">
+                <Card className="w-[600px] max-w-full">
+                    <CardContent>
                         <Routes>
                             <Route path="/" element={<Outlet />} >
                                 {/*<Route key={0} path="/identity" element={<Identity />} />*/}
@@ -63,7 +55,7 @@ class LoginPage extends React.PureComponent<Props, State> {
                                 <Route key={-1} path="" element={<UsernamePasswordFrom onLogin={this.onLoginHandler} />} />
                             </Route>
                         </Routes>
-                    </CardBody>
+                    </CardContent>
                 </Card>
             </div>
         )

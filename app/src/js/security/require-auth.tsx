@@ -4,13 +4,12 @@ import { getKernel } from "@code-202/kernel";
 import { mdiLockAlertOutline } from "@mdi/js";
 import Icon from "@mdi/react";
 import * as React from "react";
-import { Alert } from "reactstrap";
-import { context } from "../context";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Navigator } from "../navigation";
 import { Store } from "./store";
 
 export interface Props {
-    children: JSX.Element
+    children: React.JSX.Element
 }
 
 export interface State {
@@ -31,13 +30,13 @@ class RequireAuth extends React.PureComponent<Props, State> {
 
     render() {
         if (!this.security.connected) {
-            return <div className="d-flex justify-content-center align-items-center h-100">
-                <Alert color="warning">
-                    <div className="text-center">
-                        <Icon path={mdiLockAlertOutline} size={5} />
-                    </div>
-                    <h1><FormattedMessage id="security.auth.required.title" /></h1>
-                    <h2><FormattedMessage id="security.auth.required.sub" /></h2>
+            return <div className="flex items-center justify-center h-full">
+                <Alert className="max-w-md border-yellow-500/50 bg-yellow-50 text-yellow-900 dark:bg-yellow-950/30 dark:text-yellow-200">
+                    <Icon path={mdiLockAlertOutline} size={3} />
+                    <AlertTitle><FormattedMessage id="security.auth.required.title" /></AlertTitle>
+                    <AlertDescription>
+                        <FormattedMessage id="security.auth.required.sub" />
+                    </AlertDescription>
                 </Alert>
             </div>
         }

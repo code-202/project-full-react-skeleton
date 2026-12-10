@@ -39,7 +39,7 @@ export const buildContainer = (req: { cookies?: string }): void => {
     kernel.container.add('navbar', new Navbar.Store.Store())
     kernel.container.add('navigator', new Navigation.Navigator())
 
-    kernel.container.add('access-denied-listener', new Security.AccessDeniedListener.Listener(securityStore, eventDispatcher))
+    kernel.container.add('access-denied-listener', new Security.AccessDeniedListener.Listener(securityStore))
 }
 
 const configureSecurity = (kernel: Kernel): Security.Store.Store => {
