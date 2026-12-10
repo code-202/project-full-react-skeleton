@@ -57,7 +57,7 @@
     "dependencies": {
         "@base-ui/react": "^1.9.0",
         "@code-202/agent": "^4.5.0",
-        "@code-202/cookie-consent": "^5.1.1",
+        "@code-202/cookie-consent": "^6.0.0",
         "@code-202/intl": "^4.0.2",
         "@code-202/jwt": "^3.0.1",
         "@code-202/kernel": "^2.2.3",

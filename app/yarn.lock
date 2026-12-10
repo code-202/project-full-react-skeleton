@@ -305,10 +305,10 @@
     "@code-202/serializer" "^1.1.0"
     superagent "^10.4.0"
 
-"@code-202/cookie-consent@^5.1.1":
-  version "5.1.1"
-  resolved "https://registry.npmjs.org/@code-202/cookie-consent/-/cookie-consent-5.1.1.tgz#ce492958ae6cda52f1d748782a9b7a73e725652b"
-  integrity sha512-Mib9zF4kzjFTMO6nuYVxAous0ppx0XUwtiamRr/zeQMojWzWnyiBc/ElrjzwWIwzPs29BQ4yHJIbS3SgXp9R5g==
+"@code-202/cookie-consent@^6.0.0":
+  version "6.0.0"
+  resolved "https://registry.npmjs.org/@code-202/cookie-consent/-/cookie-consent-6.0.0.tgz#56f1d10916782e414816e903cce23664fac0fe09"
+  integrity sha512-EVyK6uXA95SwewITzGU4/p7lxPWiatSGfmxrLxqLEcSm1HuQ9NvBJGyUvxuozhWlns7mr6skq9S2yhj2ESjpYw==
   dependencies:
     "@code-202/kernel" "^2.2"
     "@code-202/serializer" "^1.1.0"
@@ -317,7 +317,6 @@
     mobx-react "^10.0.2"
     react "^19.3.0"
     react-dom "^19.3.0"
-    reactstrap "^9.2.3"
     universal-cookie "^8.1.2"
 
 "@code-202/intl@^4.0.2":
@@ -4836,7 +4835,7 @@ react@^19.3.0:
   resolved "https://registry.npmjs.org/react/-/react-19.3.0.tgz#e20aa3a14687075ce863351b5878b0608c3fbfb2"
   integrity sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog==
 
-reactstrap@*, reactstrap@^9.1.6, reactstrap@^9.2.3:
+reactstrap@*, reactstrap@^9.1.6:
   version "9.2.3"
   resolved "https://registry.npmjs.org/reactstrap/-/reactstrap-9.2.3.tgz#45f04617f996177081516a2376a0efc17c4f09f5"
   integrity sha512-1nXy7FIBIoOgXr3AIHOpgzcZXdj6rZE5YvNSPd1hYgwv8X64m6TAJsU0ExlieJdlRXhaRfTYRSZoTWa127b0gw==

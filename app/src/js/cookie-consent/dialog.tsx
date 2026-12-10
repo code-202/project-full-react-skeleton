@@ -1,111 +1,106 @@
 import * as React from 'react'
-import { Dialog as Base, DialogProps } from '@code-202/cookie-consent'
+import { observer } from 'mobx-react'
+import { Store } from '@code-202/cookie-consent'
 import Icon from '@mdi/react'
-import {  mdiCheck, mdiClose, mdiCog } from '@mdi/js'
+import { mdiCheck, mdiClose, mdiCog } from '@mdi/js'
 import { LocaleStore } from '@code-202/intl'
 import { getKernel } from '@code-202/kernel'
-import { Alert, Badge, Collapse } from 'reactstrap'
+import {
+    Dialog as UIDialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import CustomizeType from './customize-type'
 
 interface Props {
 
 }
 
-export default class Dialog extends React.PureComponent<Props> {
+class Dialog extends React.PureComponent<Props> {
+    protected store: Store
     protected localeStore: LocaleStore
 
     constructor(props: Props) {
         super(props)
 
+        this.store = getKernel().container.get('cookie-consent') as Store
         this.localeStore = getKernel().container.get('intl.locale') as LocaleStore
     }
 
+    protected t(id: string): string {
+        return this.localeStore.intl.formatMessage({ id })
+    }
+
+    protected onOpenChange(open: boolean): void {
+        // The store owns the open state: only toggle it when the user is allowed to close the dialog.
+        if (!open && this.store.isClosable) {
+            this.store.toggleDialog()
+        }
+    }
+
     render(): React.ReactNode {
+        const { store, localeStore } = this
 
-        const intl = this.localeStore.intl
+        return (
+            <UIDialog
+                open={store.dialogIsOpened}
+                onOpenChange={(open) => this.onOpenChange(open)}
+            >
+                <DialogContent className="sm:max-w-lg" showCloseButton={store.isClosable}>
+                    <DialogHeader>
+                        <DialogTitle>{this.t('app.cookie-consent.title')}</DialogTitle>
+                        <DialogDescription>{this.t('app.cookie-consent.description')}</DialogDescription>
+                    </DialogHeader>
 
-        const props: DialogProps = {
-            className: 'modal-lg',
-            header: {
-                content: (store) => intl.formatMessage({id: 'app.cookie-consent.title'})
-            },
-            body: {
-                content: (store, customizing) => <>
-                    { intl.formatMessage({id: 'app.cookie-consent.description'}) }
-
-                    { store.newServiceSinceLastConsent && (
-                        <Alert color="info">
-                            { intl.formatMessage({id: 'app.cookie-consent.description-new'}) }
+                    {store.newServiceSinceLastConsent && (
+                        <Alert>
+                            <AlertDescription>{this.t('app.cookie-consent.description-new')}</AlertDescription>
                         </Alert>
                     )}
 
-                    <Collapse isOpen={store.customizing}>
-                        { customizing }
-                    </Collapse>
-                </>
-            },
-            footer: {
-                acceptAll: {
-                    content: (store) => <>
-                            <Icon path={mdiCheck} size="1em" /> {this.localeStore.intl.formatMessage({id: 'app.cookie-consent.accept_all'})}
-                        </>
-                },
-                declineAll: {
-                    content: (store) => <>
-                            <Icon path={mdiClose} size="1em" /> {this.localeStore.intl.formatMessage({id: 'app.cookie-consent.decline_all'})}
-                        </>
-                },
-                customize: {
-                    content: (store) => <>
-                            <Icon path={mdiCog} size="1em" /> {this.localeStore.intl.formatMessage({id: 'app.cookie-consent.customize'})}
-                        </>
-                },
-                close: {
-                    content: (store) => <>
-                            <Icon path={mdiClose} size="1em" /> {this.localeStore.intl.formatMessage({id: 'app.cookie-consent.close'})}
-                        </>
-                }
-            },
-            customize: {
-                type: {
-                    name: {
-                        btn: {
-                            outline: (type) => true,
-                            className: (type) => 'me-2 border-0',
-                        },
-                        content: (type) => this.localeStore.intl.formatMessage({id: `app.cookie-consent.type.${type.id}`})
-                    },
-                    acceptAll: {
-                        content: (type) => this.localeStore.intl.formatMessage({id: 'app.cookie-consent.accept_all'})
-                    },
-                    declineAll: {
-                        content: (type) => this.localeStore.intl.formatMessage({id: 'app.cookie-consent.decline_all'})
-                    },
-                    noNeedConsent: (type) => this.localeStore.intl.formatMessage({id: 'app.cookie-consent.required'}),
-                    service: {
-                        className: (service) => 'd-flex justify-content-between mb-2',
-                        name: (service) => <div>
-                                { this.localeStore.intl.formatMessage({id: `app.cookie-consent.type.${service.type}.${service.id}`})}
-                                &nbsp;:
-                                { service.cookies?.map((cookie) => (
-                                    <Badge className="ms-2" key={cookie}>{ cookie }</Badge>
-                                ))}
-                            </div>,
-                        accept: {
-                            content: (service) => this.localeStore.intl.formatMessage({id: 'app.cookie-consent.accept'})
-                        },
-                        decline: {
-                            content: (service) => this.localeStore.intl.formatMessage({id: 'app.cookie-consent.decline'})
-                        },
-                        noNeedConsent: (service) => this.localeStore.intl.formatMessage({id: 'app.cookie-consent.required'})
-                    }
-                }
-            }
-        }
+                    {store.customizing && (
+                        <div className="flex flex-col gap-3">
+                            {store.types.map((type) => (
+                                <CustomizeType
+                                    key={type.id}
+                                    store={store}
+                                    type={type}
+                                    localeStore={localeStore}
+                                />
+                            ))}
+                        </div>
+                    )}
 
-        return (
-            <Base
-                {...props}
-            />
+                    <DialogFooter>
+                        <Button onClick={() => store.acceptAll()}>
+                            <Icon path={mdiCheck} size="1em" /> {this.t('app.cookie-consent.accept_all')}
+                        </Button>
+                        <Button variant="outline" onClick={() => store.declineAll()}>
+                            <Icon path={mdiClose} size="1em" /> {this.t('app.cookie-consent.decline_all')}
+                        </Button>
+                        {store.isCustomizable && !store.customizing && (
+                            <Button variant="secondary" onClick={() => store.toggleCustomize()}>
+                                <Icon path={mdiCog} size="1em" /> {this.t('app.cookie-consent.customize')}
+                            </Button>
+                        )}
+                        {store.customizing && (
+                            <Button
+                                variant="secondary"
+                                onClick={() => store.isClosable ? store.toggleDialog() : store.toggleCustomize()}
+                            >
+                                <Icon path={mdiClose} size="1em" /> {this.t('app.cookie-consent.close')}
+                            </Button>
+                        )}
+                    </DialogFooter>
+                </DialogContent>
+            </UIDialog>
         )
     }
 }
+
+export default observer(Dialog)
