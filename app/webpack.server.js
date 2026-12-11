@@ -5,8 +5,8 @@ import TsconfigPathsPlugin from 'tsconfig-paths-webpack-plugin'
 import overrides from './override.js'
 import excludes from './exclude.js'
 import nodeExternals from 'webpack-node-externals'
+import ssr from './ssr-mode.js'
 
-const ssr = false
 const target = 'node'
 
 export default (env, argv) => {

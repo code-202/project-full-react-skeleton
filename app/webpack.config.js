@@ -8,9 +8,9 @@ import HtmlWebpackPlugin from 'html-webpack-plugin'
 import { HtmlWebpackSkipAssetsPlugin } from 'html-webpack-skip-assets-plugin'
 import TsconfigPathsPlugin from 'tsconfig-paths-webpack-plugin'
 import overrides from './override.js'
+import ssr from './ssr-mode.js'
 
 const __dirname = import.meta.dirname
-const ssr = false
 
 export default (env, argv) => {
 
