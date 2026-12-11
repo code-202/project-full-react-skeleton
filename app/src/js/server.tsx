@@ -40,7 +40,8 @@ const renderIndex = (req: any, res: any) => {
         const datas = `<script>window.__INITIAL_MANIFEST__ = '${encode(serializedManifest)}'</script>\n`
             + `<script>window.__INITIAL_ENVIRONMENT__ = '${encode(serializedEnvironment)}'</script>`
 
-        data = data.replace('<datas/>', datas)
+        // The production build minifies index.html, which turns `<datas/>` into `<datas>`
+        data = data.replace(/<datas\s*\/?>(<\/datas>)?/, () => datas)
 
         return res.send(
             data

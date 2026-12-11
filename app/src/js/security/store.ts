@@ -1,6 +1,6 @@
 import { ApiRequest, Request, Response } from '@code-202/agent'
 import * as Base from '@code-202/jwt'
-import { TokenRequest } from '@code-202/jwt/build/token-request'
+import { TokenRequest } from '@code-202/jwt'
 import { action, makeObservable } from 'mobx'
 
 export interface Informations extends Base.Informations {

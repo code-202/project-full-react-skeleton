@@ -305,43 +305,40 @@
     "@code-202/serializer" "^1.1.0"
     superagent "^10.4.0"
 
-"@code-202/cookie-consent@^6.0.0":
-  version "6.0.0"
-  resolved "https://registry.npmjs.org/@code-202/cookie-consent/-/cookie-consent-6.0.0.tgz#56f1d10916782e414816e903cce23664fac0fe09"
-  integrity sha512-EVyK6uXA95SwewITzGU4/p7lxPWiatSGfmxrLxqLEcSm1HuQ9NvBJGyUvxuozhWlns7mr6skq9S2yhj2ESjpYw==
+"@code-202/cookie-consent@6.0.2":
+  version "6.0.2"
+  resolved "https://registry.npmjs.org/@code-202/cookie-consent/-/cookie-consent-6.0.2.tgz#cd251a85166459d42248124c4c4f734599bd199b"
+  integrity sha512-7YRwXZ73VYqVk3+6xn9iV6wjB67FaebOEvBevIitzF8EdwFSiz3NxW7jNEU3uSO5S8r4MH1X8aUOSEUjkmB70A==
   dependencies:
     "@code-202/kernel" "^2.2"
     "@code-202/serializer" "^1.1.0"
     lodash.merge "^4.6.2"
-    mobx "^7.0.3"
     mobx-react "^10.0.2"
     react "^19.3.0"
     react-dom "^19.3.0"
     universal-cookie "^8.1.2"
 
-"@code-202/intl@^4.0.2":
-  version "4.0.2"
-  resolved "https://registry.npmjs.org/@code-202/intl/-/intl-4.0.2.tgz#4e9db57041c83fd96eaea204d9216a9dcb6b3c8b"
-  integrity sha512-nYZbmnaD4D8afBdp3iIGiazH7jXLKNtblhzdQ5s8aJYlK56OxADJ10d9GtQV6vuL3axTsjnMKrDMvNzOwuUyZQ==
+"@code-202/intl@5.0.3":
+  version "5.0.3"
+  resolved "https://registry.npmjs.org/@code-202/intl/-/intl-5.0.3.tgz#1aa8afacf4969c2f2820f8582fab495cbdfb3b24"
+  integrity sha512-FjvmWWuDQnqImPuHDrBTlD/eQx3eOsU3kzQWkFXmu9ygs5msnYPkzWmZv3lBLwD1Uf2mEGKlW/bjpxI15dE49g==
   dependencies:
     "@code-202/kernel" "^2.2"
-    "@code-202/loader" "^3.0.0"
+    "@code-202/loader" "^4.0.2"
     "@code-202/serializer" "^1.1.0"
     "@formatjs/intl" "^6.1.2"
-    mobx "^7.0.4"
     mobx-react "^10.0.2"
     react "^19.3.0"
     react-dom "^19.3.0"
 
-"@code-202/jwt@^3.0.2":
-  version "3.0.2"
-  resolved "https://registry.npmjs.org/@code-202/jwt/-/jwt-3.0.2.tgz#d52072237add4d945fb59d035648191d77221325"
-  integrity sha512-gniaf4dhxz4cSf107raT4nK38jwTgWHRg4YY+1ixVDAl2PbFytLfGuDXIuCNLQoijiBdY0EpUCrdg0rNFLTAaw==
+"@code-202/jwt@4.0.2":
+  version "4.0.2"
+  resolved "https://registry.npmjs.org/@code-202/jwt/-/jwt-4.0.2.tgz#2a52d4d84da88ab645403b3e4454b3d3e02c310a"
+  integrity sha512-YyeBiW7XuT2GdcO8vLO4F046Xnx7UgnDZnwpv5jc7VVzklgR4xlsYeRsebkctqP2mgEVx0aLi+Se/vGvO7YRYA==
   dependencies:
     "@code-202/agent" "^4.5.0"
     "@code-202/serializer" "^1.1.0"
     jose "^6.2.12"
-    mobx "^7.0.4"
     universal-cookie "^8.1.2"
 
 "@code-202/kernel@^2.2", "@code-202/kernel@^2.2.3":
@@ -352,19 +349,14 @@
     "@code-202/serializer" "^1.1.1"
     lodash.has "^4.5.2"
 
-"@code-202/loader@^3.0.0":
-  version "3.0.0"
-  resolved "https://registry.npmjs.org/@code-202/loader/-/loader-3.0.0.tgz#f590d32600e379ae102c2a4734d79345e29452b4"
-  integrity sha512-AA2afw/W+rS3YXJu7RUR2to/Og12hPrULwJ8fAaM/atMx60OJIv3E3Fzq4GT7S2l0XoaUKKI6obp4o0iJM6rsg==
+"@code-202/loader@4.0.2", "@code-202/loader@^4.0.2":
+  version "4.0.2"
+  resolved "https://registry.npmjs.org/@code-202/loader/-/loader-4.0.2.tgz#e6b97024f62c64ae0d382c8d38e45ba88dafbbbd"
+  integrity sha512-O7AKh24jJh2y1NYPMElu1PZFLSfCIk2/hCVtkQjuOhEh8RhHjY8eSroradnhruhS5Qtx8PM8KKOOJC8gJdlmVw==
   dependencies:
     "@code-202/agent" "^4.5.0"
     "@code-202/serializer" "^1.1.0"
-    "@mdi/js" "^7.4.47"
-    "@mdi/react" "^1.6.1"
     classnames "^2.5.1"
-    mobx "^7.0.4"
-    mobx-react "^10.0.2"
-    react "^19.3.0"
 
 "@code-202/serializer@^1.1.0", "@code-202/serializer@^1.1.1":
   version "1.1.1"
@@ -627,7 +619,7 @@
   resolved "https://registry.npmjs.org/@keyv/serialize/-/serialize-1.1.1.tgz#0c01dd3a3483882af7cf3878d4e71d505c81fc4a"
   integrity sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==
 
-"@mdi/js@^7.1.96", "@mdi/js@^7.4.47":
+"@mdi/js@^7.1.96":
   version "7.4.47"
   resolved "https://registry.npmjs.org/@mdi/js/-/js-7.4.47.tgz#7d8a4edc9631bffeed80d1ec784f9beae559a76a"
   integrity sha512-KPnNOtm5i2pMabqZxpUz7iQf+mfrYZyKCZ8QNz85czgEt7cuHcGorWfdzUMWYA0SD+a6Hn4FmJ+YhzzzjkTZrQ==
@@ -4152,7 +4144,7 @@ mobx-react@^10.0.2:
   dependencies:
     mobx-react-lite "^5.0.3"
 
-mobx@^7.0.3, mobx@^7.0.4:
+mobx@^7.0.4:
   version "7.0.6"
   resolved "https://registry.npmjs.org/mobx/-/mobx-7.0.6.tgz#0fbf76274138284b77b9e15f2f89ca5d8fbbdb7c"
   integrity sha512-VJwjVS5K/rojqPSOoDYlXaYl38Lj+gDfLOFeJ/3Pbdh5ITbAO4ks9RgL0TeRI0bydRZ7b/7WrtPPb9Onuj/pcA==

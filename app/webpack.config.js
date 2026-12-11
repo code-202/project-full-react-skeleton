@@ -115,6 +115,7 @@ export default (env, argv) => {
             hints: false
         },
 
+
         plugins: [
             new MiniCssExtractPlugin({
                 filename: "css/[name].[chunkhash].css",
