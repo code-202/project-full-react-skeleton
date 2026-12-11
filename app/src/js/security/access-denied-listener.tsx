@@ -1,4 +1,4 @@
-import { Definition } from "@app/notification";
+import { Definition } from "@/notification";
 import { Store } from "./store";
 import { mdiCancel } from '@mdi/js';
 import { action, makeObservable, observable } from 'mobx';

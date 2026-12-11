@@ -2,7 +2,7 @@ import * as React from 'react'
 import { FormattedMessage } from '@code-202/intl'
 import Icon from '@mdi/react';
 import { mdiExclamationThick } from '@mdi/js';
-import { DynamicModule } from '@app/components';
+import { DynamicModule } from '@/components';
 import { Alert, AlertTitle } from '@/components/ui/alert';
 
 interface Props { }
