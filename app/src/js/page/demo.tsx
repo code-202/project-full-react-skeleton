@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Loader } from '../component'
+import { Loader } from '@app/components'
 
 const DemoLayout = lazy(() => import(`../demo/layout`))
 

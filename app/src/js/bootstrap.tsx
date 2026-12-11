@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { configure } from 'mobx'
 import { CatalogAwaiter } from '@code-202/intl'
-import Loader from './component/loader'
+import Loader from '@app/components/loader'
 import { Routes, Route } from 'react-router'
 import * as Layout from './layout'
 import { LoginPage } from './security'
