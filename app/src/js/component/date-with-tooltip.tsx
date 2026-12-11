@@ -1,60 +1,34 @@
 import * as React from 'react'
-//import Moment from 'react-moment'
-//import { Tooltip } from 'reactstrap'
+import Moment from 'react-moment'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
 export interface Props {
     children: Date
     suffix?: boolean
 }
 
-export interface State {
-    isOpen: boolean
-}
-
-export default class DateWithTooltip extends React.PureComponent<Props, State> {
-    protected id: string
-    constructor(props: Props) {
-        super(props)
-
-        this.id = 'tooltip_' + Math.round(Math.random() * 1000000000)
-
-        this.state = {
-            isOpen: false
-        }
-    }
-
+export default class DateWithTooltip extends React.PureComponent<Props> {
     render(): React.ReactNode {
-        return null
-        /*return (
-            <>
-                <span
-                    id={this.id}
-                >
-                    <Moment
-                        fromNow
-                        ago={this.props.suffix === false}
+        return (
+            <TooltipProvider>
+                <Tooltip>
+                    <TooltipTrigger render={<span />}>
+                        <Moment
+                            fromNow
+                            ago={this.props.suffix === false}
                         >
-                        { this.props.children }
-                    </Moment>
-                </span>
-                <Tooltip
-                    isOpen={this.state.isOpen}
-                    target={this.id}
-                    toggle={this.toggle}
-                >
-                    <Moment
-                        format="D MMM YYYY HH:mm:ss"
+                            {this.props.children}
+                        </Moment>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <Moment
+                            format="D MMM YYYY HH:mm:ss"
                         >
-                        { this.props.children }
-                    </Moment>
+                            {this.props.children}
+                        </Moment>
+                    </TooltipContent>
                 </Tooltip>
-            </>
-        )*/
-    }
-
-    protected toggle = (): void => {
-        this.setState({
-            isOpen: !this.state.isOpen
-        })
+            </TooltipProvider>
+        )
     }
 }
